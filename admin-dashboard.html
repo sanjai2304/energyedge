@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Edge - Admin Dashboard</title>
+    <!-- Modern Font Option -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Energy Edge Admin 📊</h1>
+        <div style="display: flex; gap: 1rem;">
+            <button id="logout-btn" class="icon-btn" aria-label="Logout" title="Logout">🚪</button>
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">☀️</button>
+        </div>
+    </header>
+
+    <main class="container" style="max-width: 1100px;">
+        <div class="dashboard-header">
+            <h2>Pending Orders</h2>
+            <div class="stat-badge">Total Pending: <span id="pending-count">0</span></div>
+            <div class="stat-badge"
+                style="background-color: var(--surface); color: var(--text-muted); cursor: pointer; border: 1px solid var(--border);"
+                id="enable-sound-btn" title="Click to allow audio playback">
+                🔊 Enable Audio
+            </div>
+        </div>
+
+        <div class="orders-grid" id="pending-orders-container">
+            <!-- Loading State -->
+            <p style="color: var(--text-muted); grid-column: 1/-1;">Loading orders from database...</p>
+        </div>
+
+        <h2 style="margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1.5rem;">Completed Orders</h2>
+        <div class="orders-grid" id="completed-orders-container">
+            <!-- Completed Orders -->
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            sessionStorage.removeItem('adminAuth');
+            window.location.href = 'index.html';
+        });
+    </script>
+    <!-- Admin App Logic -->
+    <script type="module" src="admin.js"></script>
+
+</body>
+
+</html>

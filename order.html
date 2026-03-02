@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Edge - Live Stall</title>
+    <!-- Modern Font Option -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Energy Edge ⚡</h1>
+        <div style="display: flex; gap: 1rem;">
+            <a href="index.html" class="icon-btn" style="text-decoration: none;" aria-label="Home" title="Home">🏠</a>
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode">🌙</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Item Selection -->
+        <section class="menu-section" id="menu-section">
+            <h2>Menu</h2>
+            <div id="menu-container">
+                <!-- Dynamically populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Cart Summary -->
+        <section class="cart-section hidden" id="cart-section"
+            style="background-color: var(--surface); padding: 1.5rem; border-radius: 16px; margin-bottom: 2rem; border: 1px solid var(--border); box-shadow: var(--card-shadow);">
+            <h2 style="margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">Your Order
+            </h2>
+            <div id="cart-items" style="margin-bottom: 1rem;">
+                <!-- Cart items list -->
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 700; color: var(--primary);">
+                <span>Total Amount:</span>
+                <span>₹<span id="total-price">0</span></span>
+            </div>
+        </section>
+
+        <!-- Order Form Section -->
+        <section class="form-section">
+            <form id="order-form">
+                <div class="input-group">
+                    <label for="customer-name">Customer Name *</label>
+                    <input type="text" id="customer-name" placeholder="E.g., John Doe" required autocomplete="off">
+                </div>
+
+                <div id="form-error" class="error-text hidden">Please select an item and flavor before ordering!</div>
+
+                <button type="submit" class="primary-btn" id="place-order-btn">
+                    <span>Place Order</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Success Modal Popup -->
+        <div id="success-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="success-icon">✅</div>
+                <h2 id="success-title">Order Placed Successfully!</h2>
+                <p id="success-message" style="margin-bottom: 1.5rem;">Sit tight, your food will be ready soon.</p>
+
+                <!-- Payment Section -->
+                <div id="payment-section"
+                    style="background: var(--surface); padding: 1.5rem; border-radius: 12px; border: 1px dashed var(--primary); margin-bottom: 1.5rem;">
+                    <h3 style="margin-bottom: 1rem; color: var(--text-main);">Complete Your Payment</h3>
+                    <p style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--primary);">Total:
+                        ₹<span id="modal-totalPrice">0</span></p>
+                    <a id="gpay-btn" href="#" class="primary-btn"
+                        style="text-decoration: none; margin-bottom: 0.5rem; background-color: var(--primary);">
+                        <span>Pay via GPay / UPI</span>
+                    </a>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">UPI ID:
+                        sanjaimohanraj008@oksbi</p>
+                </div>
+
+                <div id="feedback-section"
+                    style="margin-top: 1.5rem; text-align: left; background: var(--background); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border);">
+                    <h3 style="margin-bottom: 0.75rem; font-size: 1.1rem; text-align: center;">How was the ordering
+                        experience?</h3>
+                    <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;"
+                        id="feedback-buttons">
+                        <button type="button" class="btn-small feedback-btn" data-rating="Amazing 🤩"
+                            style="background:var(--surface); border:1px solid var(--border); color:var(--text-main)">🤩
+                            Amazing</button>
+                        <button type="button" class="btn-small feedback-btn" data-rating="Good 😊"
+                            style="background:var(--surface); border:1px solid var(--border); color:var(--text-main)">😊
+                            Good</button>
+                        <button type="button" class="btn-small feedback-btn" data-rating="Needs Help 😕"
+                            style="background:var(--surface); border:1px solid var(--border); color:var(--text-main)">😕
+                            Needs Help</button>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <button class="primary-btn" id="close-modal-btn">Done</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- App Logic -->
+    <script type="module" src="script.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Edge - Admin Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Energy Edge Admin 🔒</h1>
+        <a href="index.html" class="icon-btn" style="text-decoration: none;" aria-label="Home">🏠</a>
+    </header>
+
+    <main class="container">
+        <section class="form-section" style="max-width: 400px; margin: 4rem auto;">
+            <h2 style="text-align: center; margin-bottom: 1.5rem;">Admin Login</h2>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="admin-id">Login ID</label>
+                    <input type="text" id="admin-id" placeholder="Enter Login ID" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="admin-pass">Password</label>
+                    <input type="password" id="admin-pass" placeholder="Enter Password" required>
+                </div>
+
+                <div id="login-error" class="error-text hidden" style="text-align: center;">Invalid ID or Password!
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    <span>Login</span>
+                    <span>🔑</span>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('admin-id').value.trim();
+            const pass = document.getElementById('admin-pass').value.trim();
+            const errorText = document.getElementById('login-error');
+
+            // Hardcoded Credentials
+            if (id === 'Sanjai' && pass === 'sanjayamos88') {
+                sessionStorage.setItem('adminAuth', 'true');
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                errorText.classList.remove('hidden');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Edge - Welcome</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .landing-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .landing-card {
+            padding: 3rem;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .landing-btn {
+            padding: 1.25rem 2rem;
+            font-size: 1.25rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: var(--card-shadow);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .btn-order {
+            background-color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-order:hover {
+            background-color: var(--surface);
+            color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .btn-admin {
+            background-color: var(--surface);
+            color: var(--text-main);
+            border: 2px solid border;
+        }
+
+        .btn-admin:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--card-shadow-hover);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Energy Edge ⚡</h1>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode">🌙</button>
+    </header>
+
+    <main class="container">
+        <div class="landing-container">
+            <div class="card landing-card">
+                <div class="card-icon" style="font-size: 4rem;">🍽️</div>
+                <h2 style="font-size: 2rem; margin-bottom: 1rem;">Welcome to Energy Edge</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem;">
+                    Please select your portal below.
+                </p>
+                <div class="action-buttons">
+                    <a href="order.html" class="landing-btn btn-order">
+                        <span>Place an Order</span> 🍔
+                    </a>
+                    <a href="admin.html" class="landing-btn btn-admin">
+                        <span>Admin Dashboard</span> 📊
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const toggleTheme = () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            themeToggle.textContent = newTheme === 'light' ? '🌙' : '☀️';
+            localStorage.setItem('nova-theme', newTheme);
+        };
+        const savedTheme = localStorage.getItem('nova-theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeToggle.textContent = savedTheme === 'light' ? '🌙' : '☀️';
+        themeToggle.addEventListener('click', toggleTheme);
+    </script>
+
+</body>
+
+</html>
